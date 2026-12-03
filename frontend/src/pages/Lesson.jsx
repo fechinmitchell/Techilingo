@@ -51,6 +51,7 @@ function Lesson() {
   const [queue, setQueue] = useState(initial);
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState(null);
+  const [retry, setRetry] = useState(0); // "Try again" re-mounts the question; only the first try is scored
   const [stats, setStats] = useState({ xp: 0, correct: 0, answered: 0 });
   const [finished, setFinished] = useState(false);
   const requeued = useRef(new Set());
@@ -70,6 +71,10 @@ function Lesson() {
   const Component = COMPONENTS[question.format];
 
   const onAnswered = (r) => {
+    if (retry > 0) {
+      setResult({ ...r, practice: true });
+      return;
+    }
     const xp = recordAnswer(question, r);
     setResult(r);
     setStats((s) => ({ xp: s.xp + xp, correct: s.correct + (r.correct ? 1 : 0), answered: s.answered + 1 }));
@@ -89,6 +94,7 @@ function Lesson() {
     }
     setIndex((i) => i + 1);
     setResult(null);
+    setRetry(0);
     window.scrollTo({ top: 0 });
   };
 
@@ -134,7 +140,7 @@ function Lesson() {
       </div>
       <RichText text={question.prompt} className="prompt" />
 
-      <Component key={`${question.id}-${index}`} question={question} onAnswered={onAnswered} />
+      <Component key={`${question.id}-${index}-${retry}`} question={question} onAnswered={onAnswered} />
 
       {result && (
         <div className={`result-panel ${question.format === 'open' ? 'neutral' : result.correct ? 'good' : 'bad'}`}>
@@ -142,8 +148,14 @@ function Lesson() {
             <>
               <strong>{result.correct ? 'Nice one! ✅' : 'Not quite ❌'}</strong>
               {question.explanation && <RichText text={question.explanation} />}
-              {!result.correct && <p className="tiny">This one will come back at the end of the lesson and in your reviews.</p>}
+              {!result.correct && !result.practice && <p className="tiny">This one will come back at the end of the lesson and in your reviews.</p>}
+              {result.practice && <p className="tiny">Practice try: your first answer is the one that counts.</p>}
             </>
+          )}
+          {question.format !== 'open' && (
+            <button className="btn btn-block retry" onClick={() => { setResult(null); setRetry((n) => n + 1); window.scrollTo({ top: 0 }); }}>
+              ↻ Try again
+            </button>
           )}
           <button className="btn btn-primary btn-block" onClick={next}>
             {index + 1 >= queue.length ? 'Finish lesson' : 'Continue'}

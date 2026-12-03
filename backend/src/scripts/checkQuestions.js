@@ -37,6 +37,15 @@ for (const q of allQuestions) {
       const all = [...(q.answers || []), ...(q.distractors || [])];
       if (new Set(all).size !== all.length) errors.push(`${where}: duplicate chip text`);
       if (!q.pattern || !q.pattern.why || !q.pattern.parts) errors.push(`${where}: missing pattern explainer`);
+      if (q.faang) {
+        if (!q.example || !q.example.input || !q.example.output) errors.push(`${where}: missing example`);
+        if (!Array.isArray(q.clarify) || !q.clarify.length) errors.push(`${where}: missing clarifying questions`);
+        if (!Array.isArray(q.hints) || q.hints.length !== slots) errors.push(`${where}: ${slots} gaps but ${q.hints && q.hints.length} hints`);
+        const lines = q.code.split('\n');
+        for (const [needle] of q.notes || []) {
+          if (!lines.some((l) => l.includes(needle))) errors.push(`${where}: note "${needle}" matches no line`);
+        }
+      }
       break;
     }
     case 'open':
