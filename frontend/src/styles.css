@@ -246,3 +246,37 @@ input[type='range'] { padding: 0; border: none; background: none; accent-color: 
 .spark-bar { width: 12px; background: var(--blue); border-radius: 3px; }
 .past-answer { background: var(--soft); border-radius: 10px; padding: 8px 10px; margin-top: 8px; }
 .past-answer p { white-space: pre-wrap; font-size: 0.9rem; }
+
+/* Tap-to-fill code chips */
+.chips-code { white-space: pre-wrap; line-height: 2.1; }
+.gap {
+  font: inherit; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem;
+  min-width: 44px; padding: 1px 6px; margin: 0 1px; border-radius: 8px; cursor: pointer;
+  border: 2px dashed var(--border); background: var(--card); color: var(--muted); vertical-align: baseline;
+}
+.gap.active { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, var(--card)); }
+.gap.filled { border-style: solid; border-color: var(--blue); color: var(--text); }
+.gap.correct { border-color: var(--green); background: var(--green-soft); color: var(--text); }
+.gap.wrong { border-color: var(--red); background: var(--red-soft); color: var(--text); }
+.chip-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.code-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; color: var(--text);
+  padding: 8px 10px; border: 2px solid var(--border); border-bottom-width: 4px; border-radius: 12px; background: var(--card); cursor: pointer;
+}
+.code-chip:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+.code-chip.used { visibility: hidden; }
+.pattern-card { border: 2px solid var(--orange); background: color-mix(in srgb, var(--orange) 8%, var(--card)); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
+.pattern-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pattern-label { font-weight: 900; color: var(--orange); }
+.pattern-parts { margin: 6px 0 0; padding-left: 20px; font-size: 0.9rem; }
+.pattern-parts li { margin: 4px 0; }
+
+/* Coding menu */
+.problem-list { padding: 6px 12px; }
+.problem-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+.problem-row:last-child { border-bottom: none; }
+.problem-status { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 0.75rem; font-weight: 900; background: var(--soft); flex-shrink: 0; }
+.problem-status.solved { background: var(--green); color: white; }
+.problem-status.tried { background: var(--red-soft); color: var(--red); }
+.diff { font-size: 0.7rem; font-weight: 900; width: 22px; text-align: center; border-radius: 6px; padding: 2px 0; color: white; }
+.diff.d1 { background: var(--green); } .diff.d2 { background: var(--orange); } .diff.d3 { background: var(--red); }

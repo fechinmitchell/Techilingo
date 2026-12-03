@@ -68,7 +68,7 @@ export default function Home() {
         {bank.sections.map((s) => {
           const st = sectionStats(state, bank.questions, s.id);
           return (
-            <Link key={s.id} to={`/lesson/${s.id}`} className="section-card" style={{ '--accent': SECTION_COLORS[s.id] }}>
+            <Link key={s.id} to={s.id === 'coding' ? '/coding' : `/lesson/${s.id}`} className="section-card" style={{ '--accent': SECTION_COLORS[s.id] }}>
               <span className="section-emoji" aria-hidden>{s.emoji}</span>
               <div className="grow">
                 <strong>{s.title}</strong>

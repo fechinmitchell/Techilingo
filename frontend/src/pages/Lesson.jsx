@@ -10,14 +10,16 @@ import MultiChoice from '../components/questions/MultiChoice';
 import OrderLines from '../components/questions/OrderLines';
 import FillBlank from '../components/questions/FillBlank';
 import OpenAnswer from '../components/questions/OpenAnswer';
+import CodeChips from '../components/questions/CodeChips';
 
-const COMPONENTS = { single: SingleChoice, multi: MultiChoice, order: OrderLines, blank: FillBlank, open: OpenAnswer };
+const COMPONENTS = { chips: CodeChips, single: SingleChoice, multi: MultiChoice, order: OrderLines, blank: FillBlank, open: OpenAnswer };
 const FORMAT_LABEL = {
   single: 'Choose one',
   multi: 'Choose all that apply',
   order: 'Reorder the code',
   blank: 'Fill in the blanks',
   open: 'Answer in your own words',
+  chips: 'Tap to fill the gaps',
 };
 const DIFFICULTY = ['', 'Easy', 'Medium', 'Hard'];
 
@@ -25,12 +27,23 @@ function Lesson() {
   const { section } = useParams();
   const [params] = useSearchParams();
   const topic = params.get('topic');
+  const difficulty = Number(params.get('difficulty')) || null;
+  const set = params.get('set');
   const navigate = useNavigate();
   const { bank } = useBank();
   const state = useStore();
 
   const initial = useMemo(
-    () => buildLesson({ questions: bank.questions, cards: getState().cards, section, topic, size: LESSON_SIZE[section] || 5 }),
+    () =>
+      buildLesson({
+        questions: bank.questions,
+        cards: getState().cards,
+        section,
+        topic,
+        difficulty,
+        set,
+        size: (set && LESSON_SIZE[set]) || LESSON_SIZE[section] || 5,
+      }),
     // Build once per lesson start.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [section, topic]
@@ -92,8 +105,8 @@ function Lesson() {
           <div className="stat-tile streak"><span>Streak</span><strong>🔥 {streak}</strong></div>
         </div>
         <div className="row">
-          <button className="btn" onClick={() => navigate('/')}>Home</button>
-          <button className="btn btn-primary" onClick={() => navigate(`/lesson/${section}`, { state: { again: Date.now() } })}>Another lesson</button>
+          <button className="btn" onClick={() => navigate(section === 'coding' ? '/coding' : '/')}>{section === 'coding' ? 'Back' : 'Home'}</button>
+          <button className="btn btn-primary" onClick={() => navigate(`/lesson/${section}${params.toString() ? `?${params}` : ''}`, { state: { again: Date.now() } })}>Another lesson</button>
         </div>
       </div>
     );
@@ -104,7 +117,7 @@ function Lesson() {
   return (
     <div className="lesson">
       <div className="lesson-top">
-        <Link to="/" className="close" aria-label="Quit lesson">✕</Link>
+        <Link to={section === 'coding' ? '/coding' : '/'} className="close" aria-label="Quit lesson">✕</Link>
         <div className="track lesson-progress"><div className="fill good" style={{ width: `${progress * 100}%` }} /></div>
         <span className="tiny muted">{index + 1}/{queue.length}</span>
       </div>

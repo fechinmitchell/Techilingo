@@ -10,6 +10,7 @@ import Lesson from './pages/Lesson';
 import Plan from './pages/Plan';
 import Progress from './pages/Progress';
 import Settings from './pages/Settings';
+import CodingMenu from './pages/CodingMenu';
 
 function Shell({ onLogout }) {
   const { bank, error, refresh } = useBank();
@@ -33,6 +34,7 @@ function Shell({ onLogout }) {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/lesson/:section" element={<Lesson />} />
+          <Route path="/coding" element={<CodingMenu />} />
           <Route path="/plan" element={<Plan />} />
           <Route path="/progress" element={<Progress />} />
           <Route path="/settings" element={<Settings onLogout={onLogout} />} />

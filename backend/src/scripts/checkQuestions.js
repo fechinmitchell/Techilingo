@@ -30,6 +30,15 @@ for (const q of allQuestions) {
       if (!Array.isArray(q.blanks) || q.blanks.length !== count) errors.push(`${where}: ${count} blanks in code but ${q.blanks && q.blanks.length} answers`);
       break;
     }
+    case 'chips': {
+      const slots = (q.code.match(/\{\{\d+\}\}/g) || []).length;
+      if (!Array.isArray(q.answers) || q.answers.length !== slots) errors.push(`${where}: ${slots} gaps but ${q.answers && q.answers.length} answers`);
+      for (let i = 0; i < slots; i++) if (!q.code.includes(`{{${i}}}`)) errors.push(`${where}: missing gap {{${i}}}`);
+      const all = [...(q.answers || []), ...(q.distractors || [])];
+      if (new Set(all).size !== all.length) errors.push(`${where}: duplicate chip text`);
+      if (!q.pattern || !q.pattern.why || !q.pattern.parts) errors.push(`${where}: missing pattern explainer`);
+      break;
+    }
     case 'open':
       if (q.section !== 'behavioural' && (!Array.isArray(q.keyPoints) || !q.keyPoints.length)) errors.push(`${where}: open question needs keyPoints`);
       break;
