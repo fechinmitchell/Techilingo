@@ -93,7 +93,7 @@ The free plan sleeps after about 15 minutes idle. The app shows a "Waking up the
 ### 2. Frontend on Vercel
 
 1. Go to [vercel.com/new](https://vercel.com/new) and import this repo.
-2. Set **Root Directory** to `frontend`. Vercel detects Vite automatically.
+2. Leave **Root Directory** as `./`. The root `vercel.json` builds the `frontend` folder. (Setting it to `frontend` also works.)
 3. Add the environment variable `VITE_API_URL` = `https://<your-service>.onrender.com` (no trailing slash).
 4. Deploy. You'll get a URL like `https://techilingo.vercel.app`.
 
