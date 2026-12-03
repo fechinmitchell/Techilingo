@@ -3,6 +3,7 @@
 import { Link } from 'react-router-dom';
 import { useBank } from '../lib/bank';
 import { useStore } from '../lib/store';
+import ModeToggle from '../components/ModeToggle';
 
 function progress(state, qs) {
   const seen = qs.filter((q) => state.attempts[q.id]?.length).length;
@@ -28,6 +29,12 @@ export default function CodingMenu() {
     <div>
       <Link to="/" className="tiny muted">‹ Back</Link>
       <h2>💻 Coding</h2>
+      <ModeToggle />
+      <p className="tiny muted mode-explain">
+        {(state.settings.codingMode || 'learn') === 'learn'
+          ? 'Learning mode: the approach, comments on the code, a hint for each gap and questions to ask the interviewer.'
+          : 'Test mode: just the problem and an example, like a real interview. Explanations appear after you answer.'}
+      </p>
       <div className="section-list">
         {options.map((o) => {
           const p = progress(state, o.qs);

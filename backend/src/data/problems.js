@@ -3,7 +3,10 @@
 // chip that belongs there; `distractors` are plausible wrong chips.
 // `pattern` explains which building blocks the problem combines.
 
+const extras = require('./problemExtras');
+
 const p = (n, id, difficulty, title, prompt, code, answers, distractors, pattern) => ({
+  ...extras[`p-${id}`],
   id: `p-${id}`,
   section: 'coding',
   faang: true,

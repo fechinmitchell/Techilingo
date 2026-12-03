@@ -280,3 +280,21 @@ input[type='range'] { padding: 0; border: none; background: none; accent-color: 
 .problem-status.tried { background: var(--red-soft); color: var(--red); }
 .diff { font-size: 0.7rem; font-weight: 900; width: 22px; text-align: center; border-radius: 6px; padding: 2px 0; color: white; }
 .diff.d1 { background: var(--green); } .diff.d2 { background: var(--orange); } .diff.d3 { background: var(--red); }
+
+/* Learning / Test mode */
+.mode-toggle { display: flex; background: var(--soft); border: 2px solid var(--border); border-radius: 14px; padding: 3px; gap: 3px; margin: 8px 0; }
+.mode-toggle button { flex: 1; font: inherit; font-weight: 800; font-size: 0.85rem; border: none; border-radius: 10px; padding: 8px; background: none; color: var(--muted); cursor: pointer; }
+.mode-toggle button.on { background: var(--card); color: var(--blue); box-shadow: 0 2px 0 var(--border); }
+.mode-toggle.compact { max-width: 260px; margin: 0 0 10px; }
+.mode-toggle.compact button { padding: 5px; font-size: 0.78rem; }
+.mode-explain { margin-top: 0; }
+.example { background: var(--soft); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
+.example code { background: none; padding: 0; word-break: break-word; }
+.example-label { display: inline-block; min-width: 56px; font-size: 0.72rem; font-weight: 900; text-transform: uppercase; color: var(--muted); }
+.clarify { border-left: 4px solid var(--blue); padding: 4px 10px; margin: 10px 0; }
+.clarify ul { margin: 4px 0 0; padding-left: 18px; font-size: 0.9rem; }
+.clarify li { margin: 3px 0; }
+.code-note { color: #6a9955; font-style: italic; }
+.gap-hint { font-size: 0.92rem; font-weight: 700; color: var(--blue); margin: 8px 0; }
+.result-panel .btn.retry { margin-top: 10px; background: var(--card); }
+.result-panel .btn.retry + .btn-primary { margin-top: 8px; }

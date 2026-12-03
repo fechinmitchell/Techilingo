@@ -11,6 +11,7 @@ export const DEFAULT_SETTINGS = {
   dailyGoalXp: 50,
   minutesPerDay: 20,
   interviewDate: null, // 'YYYY-MM-DD'
+  codingMode: 'learn', // 'learn' (hints, comments, approach) or 'test' (interview conditions)
 };
 
 // Spaced repetition: Leitner boxes. Index = box, value = days until next review.
