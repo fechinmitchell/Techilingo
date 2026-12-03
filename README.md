@@ -6,7 +6,7 @@ repetition and a study plan that counts down to your interview date.
 
 This is the **test version**: no database and no AI key yet.
 
-- Questions come from a static bank of 75 questions in `backend/src/data/`.
+- Questions come from a static bank of 105 questions in `backend/src/data/`, including the Top 30 coding problems in `problems.js`.
 - Open answers get **rule-based feedback**: STAR structure, length, filler words,
   hedging and key points covered. A Claude-powered review will replace it later
   and return the same shape.
@@ -22,6 +22,7 @@ This is the **test version**: no database and no AI key yet.
 | 1. Behavioural: type or speak, STAR feedback, rewrite in STAR, interviewer follow-ups | ✅ (rule-based) |
 | 2. Technical: single/multiple choice + typed/spoken answers incl. AI & LLMs | ✅ |
 | 3. Coding: choice, reorder lines, fill in the blank, explain approach & complexity | ✅ |
+| Coding menu: easy → hard path, Top 30 common FAANG problems (tap code chips into the solution, with a pattern explainer), Easy / Medium / Hard | ✅ |
 | Delivery feedback: filler words, answer length/timer, words per minute, 4 scores | ✅ |
 | Spaced repetition (wrong answers come back), weak topic tracking | ✅ |
 | Progress history: compare today's answer with previous attempts | ✅ |
@@ -69,7 +70,8 @@ Log in with the `APP_EMAIL` and `APP_PASSWORD` you put in `backend/.env`.
 Check the question bank after editing it:
 
 ```bash
-npm run check:questions
+npm run check:questions   # ids, answers, gaps
+npm run check:problems    # fills each Top 30 skeleton with its answers and runs sample inputs
 ```
 
 ## Deploy (free plans)

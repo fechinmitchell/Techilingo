@@ -60,10 +60,14 @@ function shuffle(list) {
  * Pick questions for a lesson: due reviews first, then new questions in order
  * of difficulty (easy first), optionally focused on one topic.
  */
-export function buildLesson({ questions, cards, section, topic, size }) {
+export function buildLesson({ questions, cards, section, topic, size, difficulty, set }) {
   const now = Date.now();
   const pool = questions.filter(
-    (q) => (section === 'review' || q.section === section) && (!topic || q.topic === topic)
+    (q) =>
+      (section === 'review' || q.section === section) &&
+      (!topic || q.topic === topic) &&
+      (!difficulty || q.difficulty === difficulty) &&
+      (set !== 'faang' || q.faang)
   );
   const due = dueQuestions(pool, cards, now);
   if (section === 'review') return due.slice(0, size);
@@ -72,7 +76,9 @@ export function buildLesson({ questions, cards, section, topic, size }) {
   const picked = due.slice(0, reviewSlots);
   const unseen = pool.filter((q) => !cards[q.id]);
   // Easy first, shuffled within each difficulty so lessons feel fresh.
-  const byDifficulty = [1, 2, 3].flatMap((d) => shuffle(unseen.filter((q) => q.difficulty === d)));
+  // Numbered problem lists (Top 30) keep their order within each difficulty.
+  const arrange = (list) => (list.every((q) => q.order != null) ? [...list].sort((a, b) => a.order - b.order) : shuffle(list));
+  const byDifficulty = [1, 2, 3].flatMap((d) => arrange(unseen.filter((q) => q.difficulty === d)));
   for (const q of byDifficulty) {
     if (picked.length >= size) break;
     picked.push(q);

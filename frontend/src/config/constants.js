@@ -21,7 +21,7 @@ export const BOX_INTERVAL_DAYS = [10 / (24 * 60), 1, 3, 7, 14, 30, 60];
 export const OPEN_PASS_SCORE = 75;
 export const OPEN_OK_SCORE = 55;
 
-export const LESSON_SIZE = { behavioural: 2, technical: 5, coding: 5, review: 6 };
+export const LESSON_SIZE = { behavioural: 2, technical: 5, coding: 5, review: 6, faang: 3 };
 export const LESSON_MINUTES = { behavioural: 8, technical: 6, coding: 6, review: 6 };
 
 export const SECTION_COLORS = {
