@@ -8,6 +8,7 @@ import { useMemo, useState } from 'react';
 import PatternCard from '../PatternCard';
 import ModeToggle from '../ModeToggle';
 import { useStore } from '../../lib/store';
+import { prepareChips } from '../../lib/chipLevels';
 
 function shuffle(list) {
   const a = [...list];
@@ -52,19 +53,26 @@ function Clarify({ questions, title }) {
 
 export default function CodeChips({ question, onAnswered }) {
   const mode = useStore((s) => s.settings.codingMode || 'learn');
-  const learning = mode === 'learn';
+  const testLevel = useStore((s) => s.settings.testLevel || 'medium');
+  const level = mode === 'learn' ? 'medium' : testLevel;
+  // Re-build the puzzle when the mode or blank level changes.
+  return <Puzzle key={`${mode}-${level}`} question={question} onAnswered={onAnswered} learning={mode === 'learn'} level={level} />;
+}
+
+function Puzzle({ question, onAnswered, learning, level }) {
+  const puzzle = useMemo(() => prepareChips(question, level), [question, level]);
   const chips = useMemo(
-    () => shuffle([...question.answers, ...(question.distractors || [])]).map((text, id) => ({ id, text })),
-    [question]
+    () => shuffle([...puzzle.answers, ...puzzle.distractors]).map((text, id) => ({ id, text })),
+    [puzzle]
   );
-  const gaps = question.answers.length;
+  const gaps = puzzle.answers.length;
   const [filled, setFilled] = useState(() => Array(gaps).fill(null)); // chip id per gap
   const [active, setActive] = useState(0); // gap the next chip goes into
   const [result, setResult] = useState(null); // per-gap correctness after checking
 
   const used = new Set(filled.filter((x) => x != null));
   const chipText = (id) => chips.find((c) => c.id === id)?.text;
-  const notes = useMemo(() => notesByLine(question.code, question.notes), [question]);
+  const notes = useMemo(() => notesByLine(puzzle.code, question.notes), [puzzle, question]);
 
   const nextEmpty = (list, from) => {
     for (let k = 0; k < gaps; k++) {
@@ -90,7 +98,7 @@ export default function CodeChips({ question, onAnswered }) {
   };
 
   const check = () => {
-    const perGap = filled.map((id, i) => chipText(id) === question.answers[i]);
+    const perGap = filled.map((id, i) => chipText(id) === puzzle.answers[i]);
     setResult(perGap);
     onAnswered({ correct: perGap.every(Boolean) });
   };
@@ -120,7 +128,7 @@ export default function CodeChips({ question, onAnswered }) {
     );
   };
 
-  const hint = learning && !result && question.hints?.[active];
+  const hint = learning && !result && puzzle.gapMap[active] != null && question.hints?.[puzzle.gapMap[active]];
 
   return (
     <div>
@@ -130,7 +138,7 @@ export default function CodeChips({ question, onAnswered }) {
       <PatternCard pattern={question.pattern} revealed={learning || !!result} />
 
       <pre className="code-block chips-code">
-        <code>{question.code.split('\n').map(renderLine)}</code>
+        <code>{puzzle.code.split('\n').map(renderLine)}</code>
       </pre>
 
       {!result && (

@@ -23,7 +23,7 @@ This is the **test version**: no database and no AI key yet.
 | 2. Technical: single/multiple choice + typed/spoken answers incl. AI & LLMs | ✅ |
 | 3. Coding: choice, reorder lines, fill in the blank, explain approach & complexity | ✅ |
 | Coding menu: easy → hard path, Top 30 common FAANG problems (tap code chips into the solution, with a pattern explainer), Easy / Medium / Hard | ✅ |
-| Top 30: worked example for each problem, Learning mode (approach, code comments, gap hints, clarifying questions) and Test mode, Try again | ✅ |
+| Top 30: worked example for each problem, Learning mode (approach, code comments, gap hints, clarifying questions) and Test mode with Easy / Medium / Hard blanks, Try again | ✅ |
 | Delivery feedback: filler words, answer length/timer, words per minute, 4 scores | ✅ |
 | Spaced repetition (wrong answers come back), weak topic tracking | ✅ |
 | Progress history: compare today's answer with previous attempts | ✅ |

@@ -11,6 +11,7 @@ export const DEFAULT_SETTINGS = {
   dailyGoalXp: 50,
   minutesPerDay: 20,
   interviewDate: null, // 'YYYY-MM-DD'
+  testLevel: 'medium', // blanks in Test mode: 'easy' | 'medium' | 'hard'
   codingMode: 'learn', // 'learn' (hints, comments, approach) or 'test' (interview conditions)
 };
 
